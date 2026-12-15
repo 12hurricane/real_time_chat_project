@@ -1,6 +1,23 @@
 # real_time_chat_project
 
-A robust, production-ready real-time chat application built with Django and Django Channels.
+## Environment setup
+
+Set these environment variables before running the app (see `.env.example`):
+
+- `DJANGO_SECRET_KEY` — generate a fresh secret, for example with
+  `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"`.
+  Never commit a real secret. The previously committed secret remains in Git
+  history and must be treated as compromised and rotated.
+- `DJANGO_DEBUG` — `True` for local development only, otherwise `False`.
+- `DJANGO_ALLOWED_HOSTS` — comma-separated hosts, for example `127.0.0.1,localhost`.
+
+A fresh `db.sqlite3` is created by `python manage.py migrate`; the database
+file is no longer tracked. Run tests with `python manage.py test` after
+setting a local-only `DJANGO_SECRET_KEY`. The default channel layer is
+in-memory, so Redis is required for multi-process production use.
+
+
+A robust, production-oriented real-time chat application built with Django and Django Channels.
 
 Features
 - Real-time messaging using WebSockets (Django Channels)
