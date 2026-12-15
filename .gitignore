@@ -1,0 +1,19 @@
+# Environment / secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Django / local data
+db.sqlite3
+staticfiles/
+media/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
